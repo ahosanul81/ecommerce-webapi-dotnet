@@ -2,5 +2,19 @@ GET http://localhost:5190/api/categories
 
 ###
 POST http://localhost:5190/api/categories
+Content-Type: application/json
+
+  {
+    "name": "Books",
+    "description": "Educational and entertainment books"
+  }
 ###
-DELETE  http://localhost:5190/api/categories
+PUT  http://localhost:5190/api/categories/30c9fe3e-9e09-402e-827d-34392e8a31dc
+Content-Type: application/json
+
+  {
+    "name": "Books and Stationary",
+    "description": "Educational and entertainment books"
+  }
+###
+DELETE  http://localhost:5190/api/categories/4116246e-304d-4108-9b68-e9af900ef672

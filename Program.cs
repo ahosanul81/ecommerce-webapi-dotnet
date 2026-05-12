@@ -1,5 +1,8 @@
-var builder = WebApplication.CreateBuilder(args);
+using Microsoft.AspNetCore.Mvc;
 
+var builder = WebApplication.CreateBuilder(args);
+// add service to the controller 
+builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -98,47 +101,11 @@ app.MapGet("/hello", () =>
     return Results.Content(html, "text/html");
 });
 
-List<Category> categories = new List<Category>();
-app.MapGet("/api/categories", () =>
-{
-    return Results.Ok(categories);
-});
-app.MapPost("/api/categories", () =>
-{
-    var newCategory = new Category
-    {
-        // CategoryId = Guid.NewGuid(),
-        CategoryId = Guid.Parse("8a7a533b-72ab-4465-bc2f-8804e3632355"),
-        Name = "Electronics",
-        Description = "All electronic products",
-        createdAt = DateTime.UtcNow
-    };
-    categories.Add(newCategory);
-    return Results.Created($"/api/categories/{newCategory.CategoryId}", newCategory);
-});
-app.MapDelete("/api/categories", () =>
-{
-    var isExistCategory = categories.FirstOrDefault(c => c.CategoryId == Guid.Parse("8a7a533b-72ab-4465-bc2f-8804e3632355"));
-    if (isExistCategory == null)
-    {
-        return Results.NotFound("No product found");
-    }
-    categories.Remove(isExistCategory);
-    return Results.NoContent();
-});
+
+app.MapControllers();
 app.Run();
 
-public record Category
-{
-    public Guid CategoryId { get; set; }
-    public string? Name { get; set; }
-    public string? Description { get; set; }
-    public DateTime createdAt { get; set; }
-    // public Decimal Price{get; set;}
-    // public int StockQuantity{get; set;}
-    // public string CategoryName{get; set;}
-    // public string Name{get; set;}
-};
+
 
 // User---
 // Category -> product
