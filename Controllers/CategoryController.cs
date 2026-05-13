@@ -1,25 +1,31 @@
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("/api/categories")]
-class CategoryController : ControllerBase
+[Route("api/categories")]
+public class CategoryController : ControllerBase
 {
     private static List<Category> categories = new List<Category>();
     // GET : api/categories => Read categories
     [HttpGet]
     public IActionResult GetCategories([FromQuery] string? searchValue)
     {
-        if (searchValue != null)
+        // if (searchValue != null)
+        // {
+        //     var searchCat = categories.Where(c => !String.IsNullOrEmpty(c.Name) && c.Name.Contains(searchValue, StringComparison.OrdinalIgnoreCase)).ToList();
+        //     return Ok(searchCat);
+        // }
+        var categoryList = categories.Select(c => new CategoryReadDTO
         {
-            var searchCat = categories.Where(c => !String.IsNullOrEmpty(c.Name) && c.Name.Contains(searchValue, StringComparison.OrdinalIgnoreCase)).ToList();
-            return Ok(searchCat);
-        }
-
-        return Ok(categories);
+            CategoryId = c.CategoryId,
+            Description = c.Description,
+            Name = c.Name,
+            // createdAt = c.createdAt
+        });
+        return Ok(categoryList);
     }
     // POST : api/categories => POST categories
     [HttpPost]
-    public IActionResult CreateCategory([FromBody] Category categoryData)
+    public IActionResult CreateCategory([FromBody] CategoryCreateDTO categoryData)
     {
         if (string.IsNullOrEmpty(categoryData.Name))
         {
@@ -34,12 +40,12 @@ class CategoryController : ControllerBase
             createdAt = DateTime.UtcNow
         };
         categories.Add(newCategory);
-        return Created($"/api/categories/{newCategory.CategoryId}", newCategory);
+        return Created($"api/categories/{newCategory.CategoryId}", newCategory);
     }
 
     // PUT : api/categories => PUT categories
     [HttpPut("{categoryId:guid}")]
-    public IActionResult UpdateCategoryById(Guid categoryId, [FromBody] Category categoryData)
+    public IActionResult UpdateCategoryById(Guid categoryId, [FromBody] CategoryUpdateDTO categoryData)
     {
         if (categoryData == null)
         {
@@ -52,7 +58,7 @@ class CategoryController : ControllerBase
         }
         foundCategory.Name = categoryData.Name ?? foundCategory.Name;
         foundCategory.Description = categoryData.Description ?? foundCategory.Description;
-        return Created($"/api/categories/{categoryId}", foundCategory);
+        return Created($"api/categories/{categoryId}", foundCategory);
     }
     // DELETE : api/categories => DELETE categories
     [HttpDelete("{categoryId:guid}")]

@@ -9,7 +9,7 @@ Content-Type: application/json
     "description": "Educational and entertainment books"
   }
 ###
-PUT  http://localhost:5190/api/categories/30c9fe3e-9e09-402e-827d-34392e8a31dc
+PUT  http://localhost:5190/api/categories/c92b2acb-6ecf-4e54-a8fd-66a5aea5d95a
 Content-Type: application/json
 
   {
